@@ -1,5 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 /*
    Nom : Ahmed
    Prénom : Adil
@@ -7,6 +5,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
    Fichier : index.ts
    Rôle : point d'entrée CLI, lit l'URL cible et orchestre les couches de scan
 */
-const cible = "test";
-console.log(`Scan de : ${cible}`);
+import { requestUrl } from "./layers/headers.js";
+requestUrl("https://google.com").then(r => {
+    console.log(r?.headers.get("content-type"));
+});
 //# sourceMappingURL=index.js.map

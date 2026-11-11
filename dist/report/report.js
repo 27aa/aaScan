@@ -1,5 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+export {};
 /*
    Rôle : couche 5, agrégation et affichage trié des findings
 */ 

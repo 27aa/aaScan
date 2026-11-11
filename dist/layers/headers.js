@@ -1,5 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 /*
    Nom : Ahmed
    Prénom : Adil
@@ -7,7 +5,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
    Fichier : headers.ts
    Rôle : couche 1, analyse des en-têtes de sécurité HTTP
 */
-async function requestUrl(url) {
+export async function requestUrl(url) {
     try {
         const res = await fetch(url);
         return res;
@@ -17,7 +15,4 @@ async function requestUrl(url) {
         return;
     }
 }
-requestUrl("https://google.com").then(r => {
-    console.log(r?.headers.get("server"));
-});
 //# sourceMappingURL=headers.js.map

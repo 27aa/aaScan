@@ -1,5 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+export {};
 /*
    Rôle : couche 3, scan de ports via nmap et parsing de sa sortie
 */ 

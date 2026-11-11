@@ -1,5 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+export {};
 /*
    Rôle : couche 2, analyse du contenu HTML/JS (CSRF, XSS, mixed content...)
 */ 
