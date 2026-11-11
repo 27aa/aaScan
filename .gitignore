@@ -1,0 +1,12 @@
+# Dépendances reconstructibles via npm install
+node_modules/
+
+# JS compilé reconstructible via tsc
+dist/
+
+# Secrets (clé API CVE plus tard)
+.env
+
+# Fichiers système
+.DS_Store
+Thumbs.db
