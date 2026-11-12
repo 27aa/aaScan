@@ -5,8 +5,13 @@
    Fichier : index.ts
    Rôle : point d'entrée CLI, lit l'URL cible et orchestre les couches de scan
 */
-import { requestUrl } from "./layers/headers.js";
-requestUrl("https://google.com").then(r => {
-    console.log(r?.headers.get("content-type"));
-});
+import { requestUrl } from "./utils/http.js";
+import { headersVerify } from "./layers/headers.js";
+const res = await requestUrl("https://google.com");
+if (res?.ok) {
+    const findings = headersVerify(res);
+    findings.forEach(f => {
+        console.log(f);
+    });
+}
 //# sourceMappingURL=index.js.map
