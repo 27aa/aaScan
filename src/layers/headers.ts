@@ -28,4 +28,4 @@ const headers: SecurityHeader[] = [
     { name: "x-content-type-options", risk: "XSS, MIME confusion", recommendation: "nosniff" },
     { name: "referrer-policy", risk: "Leaks sensitive urls/data to third party sites", recommendation: "strict-origin-when-cross-origin" },
     { name: "permissions-policy", risk: "Unauthorized access to sensitive devices/features (cam, mic, location)", recommendation: "geolocation=(), microphone=(), camera=()" },
-]
+];
