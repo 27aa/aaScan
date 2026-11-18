@@ -2,17 +2,19 @@
    Rôle : couche 3, scan de ports via nmap et parsing de sa sortie
 */
 import { execFile } from "child_process";
+import { promisify } from "util";
 
-export function runShell(command: string, options: string[]) {
+export async function runShell(
+    command: string,
+    options: string[],
+): Promise<string | boolean> {
+    const execFileP = promisify(execFile);
 
-  execFile(command, options, (error, stdout, stderr) => {
-    if (error) {
-      console.error(`Erreur d'exécution : ${error.message}`);
-      return;
+    try {
+        const { stdout } = await execFileP(command, options);
+        return stdout;
+    } catch (error) {
+        console.log(`Erreur : ${error}`);
+        return false;
     }
-    if (stderr) {
-      console.info(`Erreur standard : ${stderr}`);
-    }
-    console.log(`Resultat : \n${stdout}`);
-  });
 }
