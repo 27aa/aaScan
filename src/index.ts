@@ -9,6 +9,7 @@ import { requestUrl } from "./utils/http.js";
 import { headersVerify } from "./layers/headers.js";
 import { contentVerify } from "./layers/content.js";
 import { portsVerify } from "./layers/ports.js";
+import { cveVerify } from "./layers/cve.js";
 
 const target:string = "http://scanme.nmap.org";
 const res = await requestUrl(target);
@@ -32,9 +33,16 @@ if (res?.ok) {
 }
 
 const portsFindings = await portsVerify(target);
-if (portsFindings.finding.length > 0) {
+if (portsFindings.findings.length > 0) {
     console.log("=== Ports findings : ===");
-    portsFindings.finding.forEach((pf: any) => {
+    portsFindings.findings.forEach((pf: any) => {
         console.log(pf);
     });
+
+    // console.log("=== Services : ===");
+    // portsFindings.services.forEach((sf: any) => {
+    //     console.log(sf);
+    // });
 }
+
+cveVerify(portsFindings.services);

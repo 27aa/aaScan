@@ -22,7 +22,7 @@ async function runShell(
     }
 }
 
-export async function portsVerify(target: string): Promise<{ finding: Finding[], service: Service[] }> {
+export async function portsVerify(target: string): Promise<{ findings: Finding[], services: Service[] }> {
     const findings: Finding[] = [];
     const services: Service[] = [];
 
@@ -77,5 +77,5 @@ export async function portsVerify(target: string): Promise<{ finding: Finding[],
     } catch (error) {
         console.log(`Error: ${error}`);
     }
-    return { finding: findings, service: services }
+    return { findings: findings, services: services }
 }
