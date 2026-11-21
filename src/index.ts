@@ -27,4 +27,16 @@ const res = await requestUrl("https://google.com");
 //   });
 // }
 
-runShell("nmap", ["-sV", "localhost"]);
+import { XMLParser } from "fast-xml-parser";
+
+const xmlData = await runShell("nmap", ["-sV", "-oX", "-", "localhost"]);
+const p = new XMLParser({ ignoreAttributes: false });
+
+if (typeof xmlData === "string") {
+    try {
+        const result = p.parse(xmlData);
+        console.log(JSON.stringify(result));
+    } catch (error) {
+        console.log(`Error : ${error}`);
+    }
+}
