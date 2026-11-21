@@ -4,7 +4,7 @@
 import { execFile } from "child_process";
 import { promisify } from "util";
 import { XMLParser } from "fast-xml-parser";
-import type { Finding } from "../types.js";
+import type { Finding, Service } from "../types.js";
 
 //func that execute the command with options tab (command, optionsTabs)
 async function runShell(
@@ -22,8 +22,10 @@ async function runShell(
     }
 }
 
-export async function portsVerify(target: string): Promise<Finding[]> {
+export async function portsVerify(target: string): Promise<{ finding: Finding[], service: Service[] }> {
     const findings: Finding[] = [];
+    const services: Service[] = [];
+
     target = new URL(target).hostname;
     try {
         const xmlData: string | boolean = await runShell("nmap", [
@@ -60,6 +62,12 @@ export async function portsVerify(target: string): Promise<Finding[]> {
                             category: `Open Ports`,
                             recommendation: `Close the port if unused, restrict access by firewall, keep the service up to date`,
                         });
+                        services.push({
+                        port: p["@_portid"],
+                        name: p.service["@_name"],
+                        product: p.service["@_product"],
+                        version: p.service["@_version"],
+                        })
                     }
                 });
             } catch (error) {
@@ -69,5 +77,5 @@ export async function portsVerify(target: string): Promise<Finding[]> {
     } catch (error) {
         console.log(`Error: ${error}`);
     }
-    return findings;
+    return { finding: findings, service: services }
 }

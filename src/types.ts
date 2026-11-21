@@ -14,3 +14,10 @@ export interface Finding {
     category: string;
     recommendation: string;
 }
+
+export interface Service {
+    port: string;
+    name: string;
+    product?: string;
+    version?: string;
+}

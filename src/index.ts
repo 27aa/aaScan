@@ -32,9 +32,9 @@ if (res?.ok) {
 }
 
 const portsFindings = await portsVerify(target);
-if (portsFindings.length > 0) {
+if (portsFindings.finding.length > 0) {
     console.log("=== Ports findings : ===");
-    portsFindings.forEach((pf: any) => {
+    portsFindings.finding.forEach((pf: any) => {
         console.log(pf);
     });
 }
