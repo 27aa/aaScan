@@ -28,14 +28,22 @@ const res = await requestUrl("https://google.com");
 // }
 
 import { XMLParser } from "fast-xml-parser";
-
-const xmlData = await runShell("nmap", ["-sV", "-oX", "-", "localhost"]);
-const p = new XMLParser({ ignoreAttributes: false });
+const xmlData: string | boolean = await runShell("nmap", ["-sV", "-oX", "-", "-p", "22,80,443", "google.com"]);
+// const xmlData: string|boolean = await runShell("nmap", ["-sV", "-oX", "-", "google.com"]);
+const parser = new XMLParser({ ignoreAttributes: false });
 
 if (typeof xmlData === "string") {
     try {
-        const result = p.parse(xmlData);
-        console.log(JSON.stringify(result));
+        const result = parser.parse(xmlData);
+        const ports = result.nmaprun.host.ports.port;
+        console.log(`Scan de ${result.nmaprun.host.hostnames.hostname[0]["@_name"]}, (IPV4 : ${result.nmaprun.host.address["@_addr"]})`);
+
+        ports.forEach((p: any) => {
+            console.log(`port : ${p.service["@_name"]} (${p.service["@_protocol"]}, ${p.service["@_portid"]}), state : ${p.state["@_state"]}`);
+        });
+
+        console.log(ports);
+        // .forEach()
     } catch (error) {
         console.log(`Error : ${error}`);
     }
