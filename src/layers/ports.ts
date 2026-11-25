@@ -32,6 +32,8 @@ export async function portsVerify(target: string): Promise<{ findings: Finding[]
             "-sV",
             "-oX",
             "-",
+            // "-p",
+            // "22,80",
             target,
         ]);
 

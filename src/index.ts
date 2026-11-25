@@ -39,10 +39,16 @@ if (portsFindings.findings.length > 0) {
         console.log(pf);
     });
 
-    // console.log("=== Services : ===");
-    // portsFindings.services.forEach((sf: any) => {
-    //     console.log(sf);
-    // });
+    console.log("=== Services : ===");
+    portsFindings.services.forEach((sf: any) => {
+        console.log(sf);
+    });
 }
 
-cveVerify(portsFindings.services);
+const cveFindings = await cveVerify(portsFindings.services)
+if (cveFindings.length > 0) {
+    console.log("=== CVE findings : ===");
+    cveFindings.forEach(cf => {
+        console.log(cf);
+    })
+}
