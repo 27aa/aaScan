@@ -9,23 +9,30 @@ function sectionMd(titre: string, findigs: Finding[]): string {
     let md: string = `## ${titre}`;
     md += `\n`;
     md += `\n`;
-    findigs.forEach((f) => {
-        md += `### ${f.title}`;
-        md += `\n`;
-        md += `|||`;
-        md += `\n`;
-        md += `|---|---|`;
-        md += `\n`;
-        md += `|Severity|${f.severity}|`;
-        md += `\n`;
-        md += `|Risk|${f.risk}|`;
-        md += `\n`;
-        md += `|Category|${f.category}|`;
-        md += `\n`;
-        md += `|Recommendation|${f.recommendation}|`;
+
+    if (findigs.length === 0) {
+        md += `Aucun findings`;
         md += `\n`;
         md += `\n`;
-    });
+    } else {
+        findigs.forEach((f) => {
+            md += `### ${f.title}`;
+            md += `\n`;
+            md += `|||`;
+            md += `\n`;
+            md += `|---|---|`;
+            md += `\n`;
+            md += `|Severity|${f.severity}|`;
+            md += `\n`;
+            md += `|Risk|${f.risk}|`;
+            md += `\n`;
+            md += `|Category|${f.category}|`;
+            md += `\n`;
+            md += `|Recommendation|${f.recommendation}|`;
+            md += `\n`;
+            md += `\n`;
+        });
+    }
     return md;
 }
 

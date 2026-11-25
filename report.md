@@ -52,6 +52,8 @@
 
 ## Content
 
+Aucun findings
+
 ## Open ports
 
 ### Port 22 (ssh) open
