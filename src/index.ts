@@ -10,13 +10,17 @@ import { headersVerify } from "./layers/headers.js";
 import { contentVerify } from "./layers/content.js";
 import { portsVerify } from "./layers/ports.js";
 import { cveVerify } from "./layers/cve.js";
+import { generateReport } from "./report/report.js";
+import { type Finding } from "./types.js";
 
 const target:string = "http://scanme.nmap.org";
 const res = await requestUrl(target);
+let headerFindings: Finding[] = [];
+let contentFindings: Finding[] = [];
 
 if (res?.ok) {
-    const headerFindings = headersVerify(res);
-    const contentFindings = await contentVerify(res);
+    headerFindings = headersVerify(res);
+    contentFindings = await contentVerify(res);
 
 
     console.log("=== Headers findings : ===");
@@ -38,11 +42,6 @@ if (portsFindings.findings.length > 0) {
     portsFindings.findings.forEach((pf: any) => {
         console.log(pf);
     });
-
-    console.log("=== Services : ===");
-    portsFindings.services.forEach((sf: any) => {
-        console.log(sf);
-    });
 }
 
 const cveFindings = await cveVerify(portsFindings.services)
@@ -52,3 +51,5 @@ if (cveFindings.length > 0) {
         console.log(cf);
     })
 }
+
+await generateReport(target, headerFindings, contentFindings, portsFindings.findings, cveFindings)
