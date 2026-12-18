@@ -21,3 +21,12 @@ export interface Service {
     product?: string;
     version?: string;
 }
+
+export interface ScanResult {
+    target: string;
+    targetIPV4?: string;
+    headers: Finding[];
+    content: Finding[];
+    ports: Finding[];
+    cve: Finding[];
+}

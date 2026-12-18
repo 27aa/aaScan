@@ -13,7 +13,7 @@ import { cveVerify } from "./layers/cve.js";
 import { generateReport } from "./report/report.js";
 import { type Finding } from "./types.js";
 
-const target:string = "http://scanme.nmap.org";
+const target:string = "https://google.com";
 const res = await requestUrl(target);
 let headerFindings: Finding[] = [];
 let contentFindings: Finding[] = [];
@@ -52,4 +52,4 @@ if (cveFindings.length > 0) {
     })
 }
 
-await generateReport(target, headerFindings, contentFindings, portsFindings.findings, cveFindings)
+await generateReport(target, headerFindings, contentFindings, portsFindings.findings, cveFindings);

@@ -1,4 +1,4 @@
-# Scan report of http://scanme.nmap.org
+# Scan report of https://google.com
 
 ## Security Headers
 
@@ -17,14 +17,6 @@
 |Risk|Downgrade attacks, MITM|
 |Category|Security Headers|
 |Recommendation|max-age=63072000; includeSubDomains; preload|
-
-### x-frame-options
-|||
-|---|---|
-|Severity|medium|
-|Risk|Clickjacking|
-|Category|Security Headers|
-|Recommendation|DENY|
 
 ### x-content-type-options
 |||
@@ -52,17 +44,15 @@
 
 ## Content
 
-Aucun findings
-
-## Open ports
-
-### Port 22 (ssh) open
+### mixed content
 |||
 |---|---|
-|Severity|info|
-|Risk|Exposed service, increases attack surface and can be targeted (exploitation, brute-force)|
-|Category|Open Ports|
-|Recommendation|Close the port if unused, restrict access by firewall, keep the service up to date|
+|Severity|medium|
+|Risk|Resources loaded over http:// on an https page can be intercepted or modified (MITM)|
+|Category|Content|
+|Recommendation|Load all resources over https|
+
+## Open ports
 
 ### Port 80 (http) open
 |||
@@ -72,7 +62,7 @@ Aucun findings
 |Category|Open Ports|
 |Recommendation|Close the port if unused, restrict access by firewall, keep the service up to date|
 
-### Port 9929 (nping-echo) open
+### Port 443 (https) open
 |||
 |---|---|
 |Severity|info|
@@ -82,11 +72,5 @@ Aucun findings
 
 ## CVE
 
-### CVE ID : 'CVE-2021-44224'
-|||
-|---|---|
-|Severity|high|
-|Risk|A crafted URI sent to httpd configured as a forward proxy (ProxyRequests on) can cause a crash (NULL pointer dereference) or, for configurations mixing forward and reverse proxy declarations, can allow for requests to be directed to a declared Unix Domain Socket endpoint (Server Side Request Forgery). This issue affects Apache HTTP Server 2.4.7 up to 2.4.51 (included).|
-|Category|CVE|
-|Recommendation|Update Apache httpd for the latest version|
+Aucun findings
 
