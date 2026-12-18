@@ -1,6 +1,66 @@
 const submit = document.querySelector("#btnSubmit");
 const target = document.querySelector("form>input");
 const form = document.querySelector("main form");
+const results = document.querySelector("#results");
+
+const targetEmplacement = document.querySelector("#results>header>h2");
+const ipTargetEmplacement = document.querySelector("#results>header>p");
+
+function createFindingsHtml(findings, parent) {
+    if (findings.length === 0) {
+        return;
+    }
+    const section = document.createElement("section");
+    const h3 = document.createElement("h3");
+    h3.textContent = findings[0].category;
+    section.appendChild(h3);
+
+    findings.forEach((f) => {
+        const article = document.createElement("article");
+        const h4 = document.createElement("h4");
+        const span = document.createElement("span");
+
+        const dl = document.createElement("dl");
+        const dtRisk = document.createElement("dt");
+        const ddRisk = document.createElement("dd");
+
+        const dtCategory = document.createElement("dt");
+        const ddCategory = document.createElement("dd");
+
+        const dtRecommendation = document.createElement("dt");
+        const ddRecommendation = document.createElement("dd");
+
+        h4.textContent = f.title;
+        span.classList.add(f.severity);
+        span.textContent = f.severity;
+
+        dtRisk.textContent = "Risk";
+        ddRisk.textContent = f.risk;
+
+        dtCategory.textContent = "Category";
+        ddCategory.textContent = f.category;
+
+        dtRecommendation.textContent = "Recommendation";
+        ddRecommendation.textContent = f.recommendation;
+
+        article.appendChild(h4);
+        article.appendChild(span);
+
+        dl.appendChild(dtRisk);
+        dl.appendChild(ddRisk);
+
+        dl.appendChild(dtCategory);
+        dl.appendChild(ddCategory);
+
+        dl.appendChild(dtRecommendation);
+        dl.appendChild(ddRecommendation);
+
+        article.appendChild(dl);
+
+        section.appendChild(article);
+    });
+    parent.appendChild(section);
+}
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -12,5 +72,9 @@ form.addEventListener("submit", async (event) => {
         body: JSON.stringify({ target: target.value }),
     });
     const scanResult = await res.json();
-    console.log(scanResult);
+    results.replaceChildren();
+    createFindingsHtml(scanResult.headers, results);
+    createFindingsHtml(scanResult.content, results);
+    createFindingsHtml(scanResult.ports, results);
+    createFindingsHtml(scanResult.cve, results);
 });
