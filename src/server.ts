@@ -4,6 +4,7 @@ import { scan } from "./scan.js";
 const app = express();
 
 app.use(express.json());
+app.use(express.static("public"));
 
 app.post("/scan", async (req, res) => {
     const target: string = req.body.target;

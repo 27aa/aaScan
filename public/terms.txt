@@ -1,0 +1,24 @@
+aaScan Terms of Service
+
+Last updated: December 18, 2026
+
+1. Purpose
+aaScan is an attack surface analysis tool. It inspects a target's security headers, content, open ports, and known vulnerabilities, then produces a report. By using aaScan, you agree to these terms.
+
+2. Authorized use
+You may only scan targets that you own or for which you have explicit written authorization from the owner. Scanning a system without authorization is illegal in most countries and can lead to criminal and civil prosecution. You alone are responsible for making sure every scan you run complies with applicable law.
+
+3. User responsibility
+You use aaScan at your own risk. You are responsible for how you use it, for the targets you choose, and for the consequences of your scans, including any disruption caused to the scanned system.
+
+4. No warranty
+aaScan is provided "as is", without any warranty. Results may be incomplete, inaccurate, or outdated. The absence of a detected vulnerability does not mean a system is secure. You must not rely on the reports as your only security measure.
+
+5. Limitation of liability
+The author of aaScan cannot be held liable for any direct or indirect damage resulting from use of the tool, or from any illegal or abusive use made of it by a user.
+
+6. Data
+aaScan processes the targets you enter in order to produce the report. You are responsible for keeping the information contained in the generated reports confidential.
+
+7. Changes
+These terms may change at any time. The version that applies is the one shown when you use the tool.
