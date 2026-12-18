@@ -1,11 +1,3 @@
-const submit = document.querySelector("#btnSubmit");
-const target = document.querySelector("form>input");
-const form = document.querySelector("main form");
-const results = document.querySelector("#results");
-
-const targetEmplacement = document.querySelector("#results>header>h2");
-const ipTargetEmplacement = document.querySelector("#results>header>p");
-
 function createFindingsHtml(findings, parent) {
     if (findings.length === 0) {
         return;
@@ -62,19 +54,39 @@ function createFindingsHtml(findings, parent) {
     parent.appendChild(section);
 }
 
+const submit = document.querySelector("#btnSubmit");
+const target = document.querySelector("form>input");
+const form = document.querySelector("main form");
+const results = document.querySelector("#results");
+
+const loader = document.querySelector("#loader");
+
+
+
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const res = await fetch("/scan", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ target: target.value }),
-    });
-    const scanResult = await res.json();
-    results.replaceChildren();
-    createFindingsHtml(scanResult.headers, results);
-    createFindingsHtml(scanResult.content, results);
-    createFindingsHtml(scanResult.ports, results);
-    createFindingsHtml(scanResult.cve, results);
+    loader.hidden = false;
+    try {
+        const res = await fetch("/scan", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ target: target.value }),
+        });
+        const scanResult = await res.json();
+        const header = document.createElement("header");
+        const h2 = document.createElement("h2");
+        h2.textContent = target.value;
+        results.replaceChildren();
+        header.appendChild(h2);
+        results.appendChild(header);
+        createFindingsHtml(scanResult.headers, results);
+        createFindingsHtml(scanResult.content, results);
+        createFindingsHtml(scanResult.ports, results);
+        createFindingsHtml(scanResult.cve, results);
+    } finally {
+        loader.hidden = true;
+    }
+
 });
